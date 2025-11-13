@@ -1,0 +1,41 @@
+---
+title: "Data Visualization Final Project Memo"
+author: "Lauren Chandler-Holtz"
+date: "6/4/2021"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+## Introduction
+
+The main purpose of this Shiny app is to allow the user to explore the US Social Progress Index (SPI) data.  While the Social Progress Imperative has an interactive dashboard for their international data, they only have static graphics as part of a slideshow for their US data.  The color palette used throughout the app is Viridis, which I chose for its visual appeal along with its greater accessibility to people with color-blindness.  
+
+The app has three tab panels: The first provides an introduction along with a US map visualization the allows the user to get an overview of performance across the US. Since the data is made up of many specific, direct sub-measures, such as infant mortality rate and gender pay gap, this panel also allows the user to get the full picture if there is a specific state they are interested in.  The second allows the user to explore relationships between measures or between a measure and a demographic or COVID-19 related variable, such as vaccination rates or median income.  The third and final panel is meant to facilitate comparing performance across different states.
+
+## First Tab
+
+The first visualization is the US map, which displays scores across all 50 states.  It also allows for regional comparison.  For example, looking at the overall social progress index score, we see New England performs rather well, as does the Midwest, while the many of the South central states (Louisiana, Mississippi, Alabama, and Oklahoma) perform poorly.  
+
+The reactive tables below the map visualization allow for a deeper, more specific dive into a single state.  Since the individual measures/scores do not hold much meaning unless the user has quite a bit of domain knowledge, the table provides reference values calculated as the median (used instead of the mean to minimize the influence of outliers) of the scores on the given state along with the 14 states most similar to it in median household income.  Due to the length of the tables and to allow for more information to be taken in quickly, the data cells of the scores are color-coded by whether they over-performed (green), under-performed (red), or performed as expected (yellow) compared to the other 14 states.  If the state performs within the expected range, that is the score falls within the middle 50% (IQR), then the score is colored yellow.  If the state underperforms, then the score is colored red. Lastly, if the state overperforms, then the score is colored green.  I used slightly lighter/softer versions of the colors as opposed to the default for ease of reading.
+
+The use of the 14 "neighbor" states is an idea taken from the SPI's static graphics to allow for contextualization of a state's performance without being unfairly compared to states with much different economic resources/situations (the SPI graphics use a similar color coding system with a more complicated methodology, so I elected to simply use the IQR for comparison).  
+
+For example, we can see from the scorecard at a glance that Ohio's performance is fairly balanced, with mostly yellow values and roughly similar numbers of green and red values (leaning slightly towards green).  We can also see Ohio performs best in the overall Basic Human Needs category.  Taking a closer look, we see that Ohio has issues with Health and Wellness, Environmental Quality, and Nutrition and Basic Medical Care, with particularly high numbers of drug overdose deaths and a particularly low percentage of renewable energy.  Ohio's strengths lie in categories such as Shelter, Access to Information and Communications, and Inclusiveness, with particularly strong scores in areas such as access to disability support services and water fluoridation.
+
+
+
+## Second Tab
+
+The second tab consists of two scatterplot visualizations, one to explore relationships between measures and one to explore relationships between measures and other variables that might be of interest.  For example, since wealth/resources typically correlate with higher quality of life (and vice-versa), one might be interested in the relationship between overall SPI score and poverty rate and/or overall SPI score and median household income.  Using the visualization tool, we see a clear negative linear relationship between SPI score and poverty rate and a clear positive relationship between SPI score and median income, beginning to level off around a median income of $65,000.  Similarly, due to the importance of education in future opportunities, one might be interested in the relationship between Opportunity and Access to Basic Knowledge.  As expected, we see a positive and roughly linear relationship.
+
+
+## Third Tab
+
+The third tab consists of bar plot visualizations for drawing comparisons across different states.  For instance, one might be interested in comparing a strongly politically progressive state such as Vermont, a strongly politically conservative state such as Wyoming, and a fairly politically moderate state such as Pennsylvania across measures such as Personal Rights, Inclusiveness, and Access to Advanced Education.  Using the widget, we see across all three measures that Vermont performs the best, followed by Pennsylvania (although Pennsylvania and Wyoming perform rather similarly on Personal Rights).  Looking at the three main categories: Basic Human Needs, Foundations of Wellbeing, and Opportunity, the previous pattern persists across Basic Human Needs and Foundations of Wellbeing, while all states perform fairly similarly on Opportunity, with Vermont still doing the best but Wyoming outpacing Pennsylvania.
+
+
+<br>
+<br>
+<br>
+<br>
